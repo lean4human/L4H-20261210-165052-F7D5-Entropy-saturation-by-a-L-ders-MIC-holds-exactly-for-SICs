@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165052-F7D5-Entropy-saturation-by-a-L-ders-MIC-holds-exactly-for-SICs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $d\\ge1$. A MIC (minimal informationally complete measurement) is a family $(E_i)_{i=1}^{d^2}$ of positive semidefinite $d\\times d$ complex matrices, linearly independent over $\\mathbb C$, with $\\sum_iE_i=I$. Put $A_i=\\sqrt{E_i}$ (positive square root); its Lüders channel is $\\mathcal E(X)=\\sum_iA_iXA_i$. A SIC is a MIC with $E_i=\\Pi_i/d$, $\\Pi_i$ rank-one orthogonal projectors, and $\\operatorname{tr}(E_iE_j)=(d\\delta_{ij}+1)/(d^2(d+1))$. Let $S(\\rho)=-\\operatorname{tr}\\rho\\log\\rho$ (with $0\\log0=0$, natural logarithm), $D(\\rho\\|\\sigma)=\\operatorname{tr}\\rho(\\log\\rho-\\log\\sigma)$, $B_d=\\log(d+1)-\\frac{2\\log2}{d+1}$, $T=\\sum_i(\\operatorname{tr}A_i)^2$, $\\sigma_P=(I+P)/(d+1)$, and let $\\mu$ be the normalized unitarily invariant measure on pure states $P=|\\psi\\rangle\\langle\\psi|$. Then for every MIC (no unbiasedness or covariance assumed): $B_d-\\int S(\\mathcal E(P))\\,d\\mu(P)=\\int D(\\mathcal E(P)\\|\\sigma_P)\\,d\\mu(P)+\\frac{(T-d)\\log2}{d(d+1)}$; both terms on the right are $\\ge0$; $\\int S(\\mathcal E(P))\\,d\\mu=B_d$ holds if and only if the MIC is a SIC; and in that case $\\mathcal E(X)=(X+(\\operatorname{tr}X)I)/(d+1)$ for all $X\\in M_d(\\mathbb C)$.",
+          "title": "Entropy saturation by a Lüders MIC holds exactly for SICs",
+          "value": "DeBrota and Stacey showed that the Haar-averaged output entropy of the Lüders channel of a MIC is at most $B_d$, with equality for SICs, and conjectured that only SICs attain it. This would give an entropic characterization of SICs, so that the existence of a SIC in dimension $d$ is equivalent to the existence of a Lüders MIC saturating the bound.\n\nThe proof establishes an exact deficit identity: the gap to $B_d$ is an averaged relative entropy to $\\sigma_P$ plus a rank defect $(T-d)\\log2/(d(d+1))$. The Haar second moment $\\int P\\otimes P\\,d\\mu=(I+F)/(d(d+1))$ evaluates the averaged quantities. Nonnegativity of relative entropy and the inequality $(\\operatorname{tr}A)^2\\ge\\operatorname{tr}A^2$ (equality iff rank one) show both terms are nonnegative. Vanishing of both forces rank-one effects and the depolarizing channel, hence a SIC."
+        },
+        "zh": {
+          "statement": "设 $d\\ge1$。MIC（极小信息完备测量）是 $d\\times d$ 复半正定矩阵族 $(E_i)_{i=1}^{d^2}$，在 $\\mathbb C$ 上线性无关，且 $\\sum_iE_i=I$。令 $A_i=\\sqrt{E_i}$（正平方根），其 Lüders 信道为 $\\mathcal E(X)=\\sum_iA_iXA_i$。SIC 是满足 $E_i=\\Pi_i/d$（$\\Pi_i$ 为秩一正交投影）且 $\\operatorname{tr}(E_iE_j)=(d\\delta_{ij}+1)/(d^2(d+1))$ 的 MIC。记 $S(\\rho)=-\\operatorname{tr}\\rho\\log\\rho$（约定 $0\\log0=0$，自然对数），$D(\\rho\\|\\sigma)=\\operatorname{tr}\\rho(\\log\\rho-\\log\\sigma)$，$B_d=\\log(d+1)-\\frac{2\\log2}{d+1}$，$T=\\sum_i(\\operatorname{tr}A_i)^2$，$\\sigma_P=(I+P)/(d+1)$，$\\mu$ 为纯态 $P=|\\psi\\rangle\\langle\\psi|$ 上归一化的酉不变测度。则对每个 MIC（不假设无偏或协变）：$B_d-\\int S(\\mathcal E(P))\\,d\\mu(P)=\\int D(\\mathcal E(P)\\|\\sigma_P)\\,d\\mu(P)+\\frac{(T-d)\\log2}{d(d+1)}$；右端两项均 $\\ge0$；$\\int S(\\mathcal E(P))\\,d\\mu=B_d$ 当且仅当该 MIC 是 SIC；此时对所有 $X\\in M_d(\\mathbb C)$ 有 $\\mathcal E(X)=(X+(\\operatorname{tr}X)I)/(d+1)$。",
+          "title": "Lüders MIC 的熵饱和当且仅当其为 SIC",
+          "value": "DeBrota 与 Stacey 证明了 MIC 的 Lüders 信道的 Haar 平均输出熵至多为 $B_d$，SIC 达到等号，并猜想只有 SIC 能达到。这给出 SIC 的一种熵刻画：维数 $d$ 中存在 SIC 等价于存在饱和该界的 Lüders MIC。\n\n证明建立了精确的亏损恒等式：与 $B_d$ 的差等于对 $\\sigma_P$ 的平均相对熵加上秩亏损项 $(T-d)\\log2/(d(d+1))$。Haar 二阶矩 $\\int P\\otimes P\\,d\\mu=(I+F)/(d(d+1))$ 用于计算平均量。由相对熵的非负性及不等式 $(\\operatorname{tr}A)^2\\ge\\operatorname{tr}A^2$（当且仅当秩一时取等）得两项非负。两项同时为零则迫使效应为秩一且信道为去极化信道，从而是 SIC。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 75–85, 55–57, 70–71",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang in this note, resolving Conjecture 1 (Section III, after Theorem 2) of DeBrota and Stacey (Phys. Rev. A 100, 062327, 2019). It uses DeBrota–Stacey Lemma 1 (Haar second moment), Theorem 1 (channel characterization) and Theorem 2 (the bound and its attainment by SICs), and relates to Pandey–Paulsen–Prakash–Rahaman Theorem III.2 / Corollary III.3.",
+        "revision": "5ee355e05030451b1eaefe0429f568e9cc14ac57",
+        "sha256": "df07ba1223426501b183fb16bf54306ff639b66e694d7b5e47f06739374bd9e3"
+      },
+      "state": "preparing",
+      "target_digest": "39a18cfe58d4adc1c7b867d034fff8702acac697be6c2f322a1f3d8e502ea769"
+    }
+  }
 }
