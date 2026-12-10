@@ -24,6 +24,30 @@
           "value": "DeBrota 与 Stacey 证明了 MIC 的 Lüders 信道的 Haar 平均输出熵至多为 $B_d$，SIC 达到等号，并猜想只有 SIC 能达到。这给出 SIC 的一种熵刻画：维数 $d$ 中存在 SIC 等价于存在饱和该界的 Lüders MIC。\n\n证明建立了精确的亏损恒等式：与 $B_d$ 的差等于对 $\\sigma_P$ 的平均相对熵加上秩亏损项 $(T-d)\\log2/(d(d+1))$。Haar 二阶矩 $\\int P\\otimes P\\,d\\mu=(I+F)/(d(d+1))$ 用于计算平均量。由相对熵的非负性及不等式 $(\\operatorname{tr}A)^2\\ge\\operatorname{tr}A^2$（当且仅当秩一时取等）得两项非负。两项同时为零则迫使效应为秩一且信道为去极化信道，从而是 SIC。"
         }
       },
+      "review": {
+        "boundary_cases": "$d=1$ is included: the unique MIC is $E_1=I$, which is a SIC, and $B_1=0$ equals the entropy of every output. $d=0$ is excluded (source: positive finite dimension).",
+        "correspondence": {
+          "conclusion": "$B_d-\\int S(\\mathcal E(P))d\\mu=\\int D(\\mathcal E(P)\\|\\sigma_P)d\\mu+(T-d)\\log2/(d(d+1))$; both terms on the right are $\\ge0$; equality $\\int S(\\mathcal E(P))d\\mu=B_d$ holds iff the given MIC itself is a SIC; at equality $\\mathcal E(X)=(X+(\\operatorname{tr}X)I)/(d+1)$ for all $X\\in M_d(\\mathbb C)$.",
+          "correspondence": "The Lean `isMIC` (d^2 PSD matrices, `LinearIndependent ℂ E`, `∑ E i = 1`) and `isSIC` (`E i = (1/d)•P` with rank-one orthogonal projector P and `tr(E_i E_j) = (dδ_ij+1)/(d^2(d+1))`) are exactly the source definitions (note.tex l.55-65), and `Bd`, `Tsum`, `sigmaP`, `luders` (via Hermitian cfc square root) match l.59, l.70-71. `vnEntropy` = Σ negMulLog(eigenvalues) is -tr ρ log ρ with 0 log 0 = 0, and `relEnt` = re tr(ρ(log ρ − log σ)) is correct for singular ρ because Real.log 0 = 0 gives ρ·log ρ = cfc(x log x). `haarAvg` averages f(xx*/‖x‖²) over the Lebesgue unit ball of ℂ^d ≅ ℝ^{2d}. Radial projection gives the O(2d)-invariant sphere measure, whose push-forward is the unique unitarily invariant probability on pure states. The integrands are continuous off x = 0, so the Bochner integral is the true value. The conjunction gives the identity (eq:gap), nonnegativity of both terms, `haarAvg S = Bd ↔ isSIC E` (the given MIC, not merely existence of a SIC) and the depolarizing form (eq:depol) at equality, with d ≥ 1 as in 'positive finite dimension'.",
+          "definitions": "MIC: a family $(E_i)_{i=1}^{d^2}$ of positive semidefinite $d\\times d$ complex matrices, linearly independent over $\\mathbb C$, with $\\sum_iE_i=I$. Lüders channel $\\mathcal E(X)=\\sum_iA_iXA_i$, $A_i=\\sqrt{E_i}$ (positive square root). SIC: $E_i=\\Pi_i/d$ with rank-one orthogonal projectors $\\Pi_i$ and $\\operatorname{tr}(E_iE_j)=(d\\delta_{ij}+1)/(d^2(d+1))$. $B_d=\\log(d+1)-2\\log2/(d+1)$, $T=\\sum_i(\\operatorname{tr}A_i)^2$, $\\sigma_P=(I+P)/(d+1)$. $S(\\rho)=-\\operatorname{tr}\\rho\\log\\rho$ with $0\\log0=0$, natural logs; $D(\\rho\\|\\sigma)=\\operatorname{tr}\\rho(\\log\\rho-\\log\\sigma)$. $\\mu$ is the normalized unitarily invariant measure on pure states $P=|\\psi\\rangle\\langle\\psi|$.",
+          "hypotheses": "$d\\ge1$; $E$ is a MIC (PSD effects, linearly independent, summing to $I$). No unbiasedness or covariance assumption.",
+          "reviewer": "site-review-BzFegCqM3fSMSJNaF9dqcTFqjsfiJqCnfais-MJiHDc",
+          "scope": "Original curated target direct-7e5694c7c96089c882e47751 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $d\\ge1$. A MIC (minimal informationally complete measurement) is a family $(E_i)_{i=1}^{d^2}$ of positive semidefinite $d\\times d$ complex matrices, linearly independent over $\\mathbb C$, with $\\sum_iE_i=I$. Put $A_i=\\sqrt{E_i}$ (positive square root); its Lüders channel is $\\mathcal E(X)=\\sum_iA_iXA_i$. A SIC is a MIC with $E_i=\\Pi_i/d$, $\\Pi_i$ rank-one orthogonal projectors, and $\\operatorname{tr}(E_iE_j)=(d\\delta_{ij}+1)/(d^2(d+1))$. Let $S(\\rho)=-\\operatorname{tr}\\rho\\log\\rho$ (with $0\\log0=0$, natural logarithm), $D(\\rho\\|\\sigma)=\\operatorname{tr}\\rho(\\log\\rho-\\log\\sigma)$, $B_d=\\log(d+1)-\\frac{2\\log2}{d+1}$, $T=\\sum_i(\\operatorname{tr}A_i)^2$, $\\sigma_P=(I+P)/(d+1)$, and let $\\mu$ be the normalized unitarily invariant measure on pure states $P=|\\psi\\rangle\\langle\\psi|$. Then for every MIC (no unbiasedness or covariance assumed): $B_d-\\int S(\\mathcal E(P))\\,d\\mu(P)=\\int D(\\mathcal E(P)\\|\\sigma_P)\\,d\\mu(P)+\\frac{(T-d)\\log2}{d(d+1)}$; both terms on the right are $\\ge0$; $\\int S(\\mathcal E(P))\\,d\\mu=B_d$ holds if and only if the MIC is a SIC; and in that case $\\mathcal E(X)=(X+(\\operatorname{tr}X)I)/(d+1)$ for all $X\\in M_d(\\mathbb C)$."
+        },
+        "dependencies": "Haar second moment $\\int P\\otimes P\\,d\\mu=(I+F)/(d(d+1))$ (DeBrota–Stacey Lemma 1); nonnegativity and equality case of quantum relative entropy; the rank inequality $(\\operatorname{tr}A)^2\\ge\\operatorname{tr}A^2$ with equality iff rank one; the SIC-depolarizing-channel equivalence (DeBrota–Stacey Theorem 1, Pandey–Paulsen–Prakash–Rahaman Thm III.2).",
+        "domains": "$d\\in\\mathbb N$, $d\\ge1$; $E:\\{1,\\dots,d^2\\}\\to M_d(\\mathbb C)$; $P$ ranges over rank-one projectors in $M_d(\\mathbb C)$; $X\\in M_d(\\mathbb C)$.",
+        "evidence": {
+          "audit_sha256": "558b5d25790a083690de725952a25c6f40ffee2e66ac8bf3e7a7fe335fd7017b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "567de8111de40d245db54061a57f377b1e4a043bb92ec996142b2bcf23083d9c"
+        },
+        "nonvacuity": "MICs exist in every dimension, and SICs exist in $d=1,2,3$ (source verify.py: one-dimensional SIC, tetrahedral qubit SIC, Hesse qutrit SIC); the source also mentions a full-rank qubit MIC with strictly positive entropy deficit, so both sides of the iff occur.",
+        "preparer": "site-publication-5ee355e05030451b1eaefe0429f568e9cc14ac57",
+        "reviewer": "site-review-BzFegCqM3fSMSJNaF9dqcTFqjsfiJqCnfais-MJiHDc",
+        "source_sha256": "df07ba1223426501b183fb16bf54306ff639b66e694d7b5e47f06739374bd9e3",
+        "target_digest": "39a18cfe58d4adc1c7b867d034fff8702acac697be6c2f322a1f3d8e502ea769"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "5ee355e05030451b1eaefe0429f568e9cc14ac57",
         "sha256": "df07ba1223426501b183fb16bf54306ff639b66e694d7b5e47f06739374bd9e3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39a18cfe58d4adc1c7b867d034fff8702acac697be6c2f322a1f3d8e502ea769"
     }
   }
